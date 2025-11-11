@@ -1,96 +1,322 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Mohammed Yousef Saeed - Portfolio</title>
+    <!-- Import Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Import Google Font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Tailwind configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        // Define custom yellow and black palette
+                        'primary-yellow': '#FFD700', // Gold yellow
+                        'dark-bg': '#121212',       // Even darker background
+                        'dark-text': '#E0E0E0',     // Light text on dark
+                        'accent-dark': '#1F1F1F',   // Slightly lighter card background
+                        'form-bg': '#2A2A2A',       // Form background
+                        'border-dark': '#444444'    // Dark borders
+                    }
+                }
+            }
+        }
+    </script>
 </head>
 
-<body>
-    <div class="all-element">
+<body class="bg-dark-bg font-inter text-dark-text antialiased">
+
+    <!-- Container -->
+    <div class="max-w-5xl mx-auto p-5 md:p-10">
+
+        <!-- Header & Navigation -->
         <header>
-            
-            <ul>
-                <li><a href="#about">About Me:</a></li>
-                <li><a href="#skills">Skills:</a></li>
-                <li><a href="#project">Project:</a></li>
-                <li><a href="#contact">contact:</a></li>
-            </ul>
-        </header>
-        <main>
-            <div>
-                <section id="about">
-                    <img src="photo_2025-05-04_15-02-33.jpg" alt="This Is image" width="200px" height="200px"
-                    style="border-radius: 10px; box-shadow: 0px 0px 10px 0px black; ">
-                    <h1>About Me:</h1>
-                    <p>My name is Mohammed Yousef Saeed, I am a student at Sulaimani University, College of Science,
-                        Department of Computer,
-                        I am 21 years old, I am from Kurdistan and I live in Takya township, Chamchamal district,
-                        Sulaimani province</p>
-                </section>
-                <hr>
-                <section id="skills">
-                    <H1>Skills:</H1>
-                    <ul>
-                        <li>HTML</li>
-                        <li>PAYTHIN</li>
-                        <li>JAVA</li>
-                        <li>CSS</li>
-                        <li>DESIGN</li>
-                        <li>JS</li>
-                    </ul>
-                </section>
+            <nav class="flex justify-between items-center py-6 mb-12">
+                <!-- Your Name/Logo -->
+                <h1 class="text-2xl font-bold text-primary-yellow">
+                    Mohammed Yousef Saeed
+                </h1>
+                
+                <!-- Desktop Navigation Links -->
+                <ul class="hidden md:flex space-x-8">
+                    <li><a href="#about" class="font-medium text-dark-text hover:text-primary-yellow transition-colors duration-300">About</a></li>
+                    <li><a href="#skills" class="font-medium text-dark-text hover:text-primary-yellow transition-colors duration-300">Skills</a></li>
+                    <li><a href="#project" class="font-medium text-dark-text hover:text-primary-yellow transition-colors duration-300">Projects</a></li>
+                    <li><a href="#contact" class="font-medium text-dark-text hover:text-primary-yellow transition-colors duration-300">Contact</a></li>
+                </ul>
 
-                <hr>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-dark-text hover:text-primary-yellow transition-colors duration-300">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </nav>
 
-                <section id="project">
-                    <h1>project:</h1>
-                    <ul>
-                        <li>Portfolio</li>
-                        <li>Online DataBase</li>
-                        <li>AI Game</li>
-                        <li>Airline Reservation System</li>
-                    </ul>
-                </section>
-
-                <hr>
-
-                <section id="contact">
-                    <h1>Contact:</h1>
-                    <p>If You Want Contact Me Please Enter This Information:</p>
-
-                    <form action="">
-
-                        <ul>
-                            <li>By Email:</li>
-
-                            <label>Your Name:<input type="name"></label><br><br>
-                            <label>Your Email:<input type="email"></label><br><br>
-                            <label>Passwors Your Email:<input type="password"></label><br>
-                            
-                            <input type="submit">
-                            <li>By Number:</li>
-                            <label>Your Name:<input type="name" ></label><br><br>
-                            <label>Your Number:<input type="tel"></label><br><br>
-                            <textarea name="text" id="text" placeholder="Send Me Your Name And Your Number,Then I wil Contact You" cols="30" rows="2" readonly></textarea><br>
-                            <input type="submit">
-                        </ul> 
-                        </form>
-                        <h3>There is My Information:</h3>
-                        <p>My Name: Mohammed Yousif Saeed</p>
-                        <p>My Number: 07713255405</p>
-                        <p>My Email:mohamadyosf09@gmail.com</p>
-
-
-                </section>
-
+            <!-- Mobile Menu (Hidden by default) -->
+            <div id="mobile-menu" class="md:hidden hidden bg-accent-dark rounded-lg shadow-xl mb-12">
+                <a href="#about" class="block text-center p-4 text-dark-text hover:bg-primary-yellow hover:text-dark-bg rounded-t-lg transition-colors duration-300">About</a>
+                <a href="#skills" class="block text-center p-4 text-dark-text hover:bg-primary-yellow hover:text-dark-bg transition-colors duration-300">Skills</a>
+                <a href="#project" class="block text-center p-4 text-dark-text hover:bg-primary-yellow hover:text-dark-bg transition-colors duration-300">Projects</a>
+                <a href="#contact" class="block text-center p-4 text-dark-text hover:bg-primary-yellow hover:text-dark-bg rounded-b-lg transition-colors duration-300">Contact</a>
             </div>
+        </header>
 
+        <main>
+
+            <!-- Section 1: About Me (Hero Section) -->
+            <section id="about" class="text-center py-16">
+                <!-- Profile Image Placeholder -->
+                <img src="photo_2025-11-11_22-24-52.jpg" 
+                     alt="Profile picture for Mohammed Yousef Saeed"
+                     onerror="this.src='https://placehold.co/200x200?text=Profile+Image'"
+                     class="w-60 h-60 md:w-48 md:h-48 rounded-full mx-auto mb-6 shadow-xl border-4 border-primary-yellow">
+                
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-4">
+                    Hi, I'm Mohammed Yousef Saeed
+                </h2>
+                <p class="text-xl md:text-2xl text-primary-yellow font-semibold mb-8">
+                    Computer Science Student at Sulaimani University
+                </p>
+                <p class="text-lg text-dark-text max-w-3xl mx-auto leading-relaxed">
+                    I am a passionate 21-year-old computer science student from Kurdistan, currently studying at Sulaimani University. I am driven by the challenge of solving complex problems and building efficient, scalable software solutions. I am actively seeking opportunities to apply my skills in a professional setting.
+                </p>
+            </section>
+
+            <!-- Section 2: Skills -->
+            <section id="skills" class="py-16">
+                <h3 class="text-3xl font-bold text-center mb-16 text-white">
+                    My Professional Skills
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Web Development Skills -->
+                    <div class="bg-accent-dark p-6 rounded-xl shadow-lg">
+                        <h4 class="text-xl font-semibold text-primary-yellow mb-4">Web Development</h4>
+                        <ul class="space-y-2">
+                            <li class="bg-form-bg text-dark-text px-4 py-2 rounded-lg">HTML</li>
+                            <li class="bg-form-bg text-dark-text px-4 py-2 rounded-lg">CSS</li>
+                            <li class="bg-form-bg text-dark-text px-4 py-2 rounded-lg">JavaScript (JS)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Programming Skills -->
+                    <div class="bg-accent-dark p-6 rounded-xl shadow-lg">
+                        <h4 class="text-xl font-semibold text-primary-yellow mb-4">Programming</h4>
+                        <ul class="space-y-2">
+                            <li class="bg-form-bg text-dark-text px-4 py-2 rounded-lg">Python</li>
+                            <li class="bg-form-bg text-dark-text px-4 py-2 rounded-lg">Java</li>
+                        </ul>
+                    </div>
+
+                    <!-- Other Skills -->
+                    <div class="bg-accent-dark p-6 rounded-xl shadow-lg">
+                        <h4 class="text-xl font-semibold text-primary-yellow mb-4">Tools & Design</h4>
+                        <ul class="space-y-2">
+                            <li class="bg-form-bg text-dark-text px-4 py-2 rounded-lg">UI/UX Design Principles</li>
+                            <li class="bg-form-bg text-dark-text px-4 py-2 rounded-lg">Git & GitHub</li>
+                            <li class="bg-form-bg text-dark-text px-4 py-2 rounded-lg">Database Management (SQL)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Projects -->
+            <section id="project" class="py-16">
+                <h3 class="text-3xl font-bold text-center mb-16 text-white">
+                    Featured Projects
+                </h3>
+                
+                <!-- Project Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                    <!-- Project Card 1: Portfolio -->
+                    <div class="bg-accent-dark rounded-xl shadow-lg overflow-hidden group">
+                        <img src="https://placehold.co/600x400/1F1F1F/FFD700?text=Portfolio+Project" alt="Portfolio Project Screenshot" class="w-full h-48 object-cover group-hover:opacity-80 transition-opacity">
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-primary-yellow mb-2">Personal Portfolio</h4>
+                            <p class="text-dark-text mb-4">A responsive personal portfolio (this site) built from scratch to showcase my projects and skills.</p>
+                            <h5 class="text-md font-semibold text-white mb-2">Technologies Used:</h5>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="bg-form-bg text-primary-yellow text-sm font-medium px-3 py-1 rounded-full">HTML</span>
+                                <span class="bg-form-bg text-primary-yellow text-sm font-medium px-3 py-1 rounded-full">Tailwind CSS</span>
+                                <span class="bg-form-bg text-primary-yellow text-sm font-medium px-3 py-1 rounded-full">JavaScript</span>
+                            </div>
+                            <div class="flex space-x-4">
+                                <!-- Add your GitHub link here -->
+                                <a href="#" class="flex-1 text-center bg-primary-yellow text-dark-bg font-semibold px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">View Source</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2: Online Database -->
+                    <div class="bg-accent-dark rounded-xl shadow-lg overflow-hidden group">
+                        <img src="https://placehold.co/600x400/1F1F1F/FFD700?text=Online+Database" alt="Online Database Project Screenshot" class="w-full h-48 object-cover group-hover:opacity-80 transition-opacity">
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-primary-yellow mb-2">Online DataBase Manager</h4>
+                            <p class="text-dark-text mb-4">A web app for managing and querying a custom database. (Add more details: What does it manage?)</p>
+                            <h5 class="text-md font-semibold text-white mb-2">Technologies Used:</h5>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="bg-form-bg text-primary-yellow text-sm font-medium px-3 py-1 rounded-full">Python (Flask/Django)</span>
+                                <span class="bg-form-bg text-primary-yellow text-sm font-medium px-3 py-1 rounded-full">SQL</span>
+                                <span class="bg-form-bg text-primary-yellow text-sm font-medium px-3 py-1 rounded-full">HTML/CSS</span>
+                            </div>
+                            <div class="flex space-x-4">
+                                <a href="#" class="flex-1 text-center bg-gray-600 text-dark-text font-semibold px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors cursor-not-allowed">Live Demo (N/A)</a>
+                                <a href="#" class="flex-1 text-center bg-primary-yellow text-dark-bg font-semibold px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">View Source</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3: AI Game -->
+                    <div class="bg-accent-dark rounded-xl shadow-lg overflow-hidden group">
+                        <img src="https://placehold.co/600x400/1F1F1F/FFD700?text=AI+Game" alt="AI Game Project Screenshot" class="w-full h-48 object-cover group-hover:opacity-80 transition-opacity">
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-primary-yellow mb-2">AI Game (e.g., Chess)</h4>
+                            <p class="text-dark-text mb-4">An intelligent game where the user plays against an AI. (Add details: What game? What algorithm?)</p>
+                            <h5 class="text-md font-semibold text-white mb-2">Technologies Used:</h5>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="bg-form-bg text-primary-yellow text-sm font-medium px-3 py-1 rounded-full">Python</span>
+                                <span class="bg-form-bg text-primary-yellow text-sm font-medium px-3 py-1 rounded-full">Minimax Algorithm</span>
+                                <span class="bg-form-bg text-primary-yellow text-sm font-medium px-3 py-1 rounded-full">Pygame</span>
+                            </div>
+                            <div class="flex space-x-4">
+                                <a href="#" class="flex-1 text-center bg-gray-600 text-dark-text font-semibold px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors cursor-not-allowed">Live Demo (N/A)</a>
+                                <a href="#" class="flex-1 text-center bg-primary-yellow text-dark-bg font-semibold px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">View Source</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 4: Airline System -->
+                    <div class="bg-accent-dark rounded-xl shadow-lg overflow-hidden group">
+                        <img src="https://placehold.co/600x400/1F1F1F/FFD700?text=Airline+System" alt="Airline System Project Screenshot" class="w-full h-48 object-cover group-hover:opacity-80 transition-opacity">
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-primary-yellow mb-2">Airline Reservation System</h4>
+                            <p class="text-dark-text mb-4">A console-based or desktop application to manage flight bookings, passengers, and schedules.</p>
+                            <h5 class="text-md font-semibold text-white mb-2">Technologies Used:</h5>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="bg-form-bg text-primary-yellow text-sm font-medium px-3 py-1 rounded-full">Java</span>
+                                <span class="bg-form-bg text-primary-yellow text-sm font-medium px-3 py-1 rounded-full">SQL (JDBC)</span>
+                                <span class="bg-form-bg text-primary-yellow text-sm font-medium px-3 py-1 rounded-full">JavaFX (Optional)</span>
+                            </div>
+                            <div class="flex space-x-4">
+                                <a href="#" class="flex-1 text-center bg-gray-600 text-dark-text font-semibold px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors cursor-not-allowed">Live Demo (N/A)</a>
+                                <a href="#" class="flex-1 text-center bg-primary-yellow text-dark-bg font-semibold px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">View Source</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Contact -->
+            <section id="contact" class="py-16">
+                <h3 class="text-3xl font-bold text-center mb-16 text-white">
+                    Get In Touch
+                </h3>
+                <!-- Contact Form Card -->
+                <div class="bg-accent-dark p-8 md:p-10 rounded-xl shadow-lg max-w-lg mx-auto">
+                    <p class="text-center text-dark-text mb-8">
+                        Have a question or want to work together? Fill out the form, or contact me directly.
+                    </p>
+                    <form action="#" method="POST">
+                        <!-- Name Input -->
+                        <div class="mb-5">
+                            <label for="name" class="block text-sm font-medium text-dark-text mb-2">Your Name</label>
+                            <input type="text" id="name" name="name" required
+                                   class="w-full p-3 border border-border-dark rounded-lg bg-form-bg focus:outline-none focus:ring-2 focus:ring-primary-yellow text-dark-text">
+                        </div>
+                        <!-- Email Input -->
+                        <div class="mb-5">
+                            <label for="email" class="block text-sm font-medium text-dark-text mb-2">Your Email</label>
+                            <input type="email" id="email" name="email" required
+                                   class="w-full p-3 border border-border-dark rounded-lg bg-form-bg focus:outline-none focus:ring-2 focus:ring-primary-yellow text-dark-text">
+                        </div>
+                        <!-- Message Input -->
+                        <div class="mb-5">
+                            <label for="message" class="block text-sm font-medium text-dark-text mb-2">Message</label>
+                            <textarea id="message" name="message" rows="4" required
+                                      class="w-full p-3 border border-border-dark rounded-lg bg-form-bg focus:outline-none focus:ring-2 focus:ring-primary-yellow text-dark-text"></textarea>
+                        </div>
+                        <!-- Submit Button -->
+                        <div>
+                            <button type="submit"
+                                    class="w-full bg-primary-yellow text-dark-bg font-semibold px-6 py-3 rounded-lg hover:opacity-90 transition-opacity shadow-md focus:outline-none focus:ring-2 focus:ring-primary-yellow focus:ring-offset-2 focus:ring-offset-accent-dark">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Direct Contact Info -->
+                <div class="text-center mt-12">
+                    <h4 class="text-xl font-semibold mb-6 text-white">Find Me On</h4>
+                    <!-- Professional Links (GitHub, LinkedIn) -->
+                    <div class="flex justify-center space-x-6 mb-8">
+                        <!-- Add your GitHub link here -->
+                        <a href="#" class="text-dark-text hover:text-primary-yellow transition-colors">
+                            <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-label="GitHub">
+                                <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.49v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.26-.26-4.6-1.13-4.6-5.02 0-1.11.4-2.02 1.05-2.73-.1-.26-.46-1.29.1-2.69 0 0 .86-.27 2.8 1.03A9.6 9.6 0 0 1 12 6.8c.85 0 1.7.11 2.5.34 1.94-1.3 2.8-1.03 2.8-1.03.56 1.4.2 2.43.1 2.69.65.71 1.05 1.62 1.05 2.73 0 3.9-2.34 4.76-4.6 5.02.36.31.68.92.68 1.85v2.73c0 .27.18.58.69.49A10 10 0 0 0 12 2z"/>
+                            </svg>
+                        </a>
+                        <!-- Add your LinkedIn link here -->
+                        <a href="#" class="text-dark-text hover:text-primary-yellow transition-colors">
+                            <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-label="LinkedIn">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-11 6H5v10h3V9zM6.5 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM18 9h-3.07c-.4 0-.74.19-.94.48-.48.71-.99 1.48-1.49 2.22V9h-3v10h3v-5.46c0-1.2.3-2.39 1.79-2.39C16.49 11.15 17 12 17 13.04V19h3V12.09c0-1.74-.78-3.09-2.52-3.09C16.65 9 15.61 9 15 9h3v0z"/>
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <p class="text-lg text-dark-text mb-2">
+                        <strong>Email:</strong> mohamadyosf09@gmail.com
+                    </p>
+                    <p class="text-lg text-dark-text">
+                        <strong>Number:</strong> 07713255405
+                    </p>
+                </div>
+            </section>
 
         </main>
 
-    </div>
-</body>
+        <!-- Footer -->
+        <footer class="text-center py-10 mt-16 border-t border-border-dark">
+            <p class="text-slate-500">
+                &copy; 2025 Mohammed Yousef Saeed.
+            </p>
+        </footer>
 
+    </div> <!-- End Container -->
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // Toggle ARIA expanded state
+            const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+            menuBtn.setAttribute('aria-expanded', !isExpanded);
+        });
+
+        // Close menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
+</body>
 </html>
